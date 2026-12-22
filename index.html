@@ -1027,62 +1027,33 @@
   }
   .force:hover .force-line, .force:focus-visible .force-line { text-shadow: 0 0 18px rgba(111,180,255,0.35); }
 
-  /* two pairs of crossed lightsabers; they ignite when scrolled into view */
-  .sabers { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
-  .sabers i {
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 60px; height: 4px;
-    margin: -2px 0 0 -30px;
-    transition: transform 0.6s var(--ease);
-  }
-  .sabers i:nth-child(1) { transform: rotate(-45deg); }
-  .sabers i:nth-child(2) { transform: rotate(-135deg); }
-  .force:hover .sabers i:nth-child(1), .force:focus-visible .sabers i:nth-child(1) { transform: rotate(-55deg); }
-  .force:hover .sabers i:nth-child(2), .force:focus-visible .sabers i:nth-child(2) { transform: rotate(-125deg); }
-  .sabers.jedi i:nth-child(1) { --blade: #5aa9ff; }
-  .sabers.jedi i:nth-child(2) { --blade: #63e07a; }
-  .sabers.sith i:nth-child(1) { --blade: #ff4d4d; }
-  .sabers.sith i:nth-child(2) { --blade: #b36bff; }
-  /* hilt, with grip ridges */
-  .sabers i::before {
-    content: '';
-    position: absolute;
-    left: 0; top: -1.5px;
-    width: 15px; height: 7px;
-    border-radius: 1.5px;
-    background:
-      repeating-linear-gradient(to right, transparent 0 3px, rgba(0,0,0,0.35) 3px 4px),
-      linear-gradient(to bottom, #d3d8de, #6b737d 70%, #3d434b);
-    box-shadow: inset -3px 0 0 #2c3138;
-  }
-  /* blade */
-  .sabers i::after {
-    content: '';
-    position: absolute;
-    left: 15px; top: 0;
-    width: 45px; height: 4px;
-    border-radius: 0 4px 4px 0;
-    background: #fff;
-    box-shadow: 0 0 3px 1px var(--blade), 0 0 10px 3px var(--blade), 0 0 22px 5px color-mix(in srgb, var(--blade) 40%, transparent);
+  /* Crossed lightsabers either side, the right pair a mirror of the left.
+     All four blades ignite together when the sign-off scrolls into view. */
+  .sabers { width: 66px; height: 66px; flex-shrink: 0; overflow: visible; }
+  .sabers.right { transform: scaleX(-1); }
+  .sabers .btn-led { fill: var(--c); }
+  .sabers .blade {
     transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.5s var(--ease);
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .sabers.jedi i:nth-child(2)::after { transition-delay: 0.15s; }
-  .sabers.sith i:nth-child(1)::after { transition-delay: 0.3s; }
-  .sabers.sith i:nth-child(2)::after { transition-delay: 0.45s; }
-  .force.lit .sabers i::after { transform: scaleX(1); animation: hum 2.6s ease-in-out 1s infinite; }
-  .force:hover .sabers i::after,
-  .force:focus-visible .sabers i::after {
-    transform: scaleX(1);
-    box-shadow: 0 0 4px 1px var(--blade), 0 0 14px 4px var(--blade), 0 0 30px 8px color-mix(in srgb, var(--blade) 45%, transparent);
-  }
+  .sabers line { fill: none; stroke-linecap: round; }
+  .sabers .b-outer { stroke: var(--c); stroke-width: 12; opacity: 0.35; filter: url(#saberBlur); transition: stroke-width 0.5s, opacity 0.5s; }
+  .sabers .b-glow { stroke: var(--c); stroke-width: 5.5; opacity: 0.95; filter: url(#saberSoft); }
+  .sabers .b-core { stroke: #fff; stroke-width: 2.4; }
+  .force.lit .sabers .blade,
+  .force:hover .sabers .blade,
+  .force:focus-visible .sabers .blade { transform: scaleX(1); }
+  .force.lit .sabers .blade { animation: hum 2.4s ease-in-out 1s infinite; }
+  .force:hover .sabers .b-outer,
+  .force:focus-visible .sabers .b-outer { stroke-width: 17; opacity: 0.5; }
   @keyframes hum {
     0%, 100% { opacity: 1; }
-    45% { opacity: 0.86; }
+    40% { opacity: 0.9; }
+    44% { opacity: 1; }
+    47% { opacity: 0.93; }
     50% { opacity: 1; }
-    53% { opacity: 0.9; }
   }
 
   /* ==========================================================
@@ -1131,7 +1102,7 @@
     .sky-label { display: none; }
 
     .force { gap: 0.6rem; padding: 0.5rem 0; }
-    .sabers { width: 38px; height: 38px; scale: 0.7; }
+    .sabers { width: 46px; height: 46px; }
     .force-line { font-size: 1.22rem; white-space: nowrap; }
     .force-sub { font-size: 0.55rem; letter-spacing: 0.08em; white-space: nowrap; }
 
@@ -1838,12 +1809,50 @@
       <span>Aytaj Abdullayeva</span><span class="dot">✦</span><span>made with care</span>
     </div>
     <div class="force" id="force" tabindex="0">
-      <span class="sabers jedi" aria-hidden="true"><i></i><i></i></span>
+      <svg class="sabers left" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="hiltGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1f3f6" />
+            <stop offset="45%" stop-color="#a3abb5" />
+            <stop offset="100%" stop-color="#454c55" />
+          </linearGradient>
+          <filter id="saberBlur" filterUnits="userSpaceOnUse" x="0" y="-20" width="125" height="40"><feGaussianBlur stdDeviation="3.2" /></filter>
+          <filter id="saberSoft" filterUnits="userSpaceOnUse" x="0" y="-20" width="125" height="40"><feGaussianBlur stdDeviation="1.1" /></filter>
+        </defs>
+        <g transform="translate(14 86) rotate(-45)" style="--c:#3d9bff">
+          <g class="blade">
+            <line class="b-outer" x1="29" y1="0" x2="100" y2="0" />
+            <line class="b-glow" x1="29" y1="0" x2="100" y2="0" />
+            <line class="b-core" x1="29" y1="0" x2="100" y2="0" />
+          </g>
+          <g class="hilt">
+            <rect x="0" y="-3.2" width="5" height="6.4" rx="1.3" fill="#3a3f47" />
+            <rect x="4" y="-3.6" width="15" height="7.2" rx="1" fill="url(#hiltGrad)" />
+            <path d="M7.5 -3.6v7.2 M10.5 -3.6v7.2 M13.5 -3.6v7.2 M16.5 -3.6v7.2" stroke="#2b3036" stroke-width="1" />
+            <path d="M19 -4.2 h7.5 l2.5 -1 v10.4 l-2.5 -1 h-7.5 Z" fill="url(#hiltGrad)" />
+            <rect class="btn-led" x="21" y="1.5" width="3" height="1.8" rx="0.4" />
+          </g>
+        </g>
+        <g transform="translate(86 86) rotate(-135)" style="--c:#ff3b3b">
+          <g class="blade">
+            <line class="b-outer" x1="29" y1="0" x2="100" y2="0" />
+            <line class="b-glow" x1="29" y1="0" x2="100" y2="0" />
+            <line class="b-core" x1="29" y1="0" x2="100" y2="0" />
+          </g>
+          <g class="hilt">
+            <rect x="0" y="-3.2" width="5" height="6.4" rx="1.3" fill="#2d3138" />
+            <rect x="4" y="-3.6" width="15" height="7.2" rx="1" fill="url(#hiltGrad)" />
+            <path d="M7.5 -3.6v7.2 M10.5 -3.6v7.2 M13.5 -3.6v7.2 M16.5 -3.6v7.2" stroke="#2b3036" stroke-width="1" />
+            <path d="M19 -4.2 h7.5 l2.5 -1 v10.4 l-2.5 -1 h-7.5 Z" fill="url(#hiltGrad)" />
+            <rect class="btn-led" x="21" y="-3.3" width="3" height="1.8" rx="0.4" />
+          </g>
+        </g>
+      </svg>
       <span class="force-text">
         <span class="force-line">May the Force be with you.</span>
         <span class="force-sub">A long time ago, in Baku, far, far away…</span>
       </span>
-      <span class="sabers sith" aria-hidden="true"><i></i><i></i></span>
+      <svg class="sabers right" viewBox="0 0 100 100" aria-hidden="true"></svg>
     </div>
   </div>
 </section>
@@ -2041,6 +2050,8 @@
 
   /* Lightsabers ignite when the sign-off scrolls into view */
   const force = document.getElementById('force');
+  force.querySelector('.sabers.right').innerHTML =
+    force.querySelector('.sabers.left').innerHTML.replace(/<defs>[\s\S]*?<\/defs>/, '');
   new IntersectionObserver((entries, obs) => {
     if (entries[0].isIntersecting) {
       setTimeout(() => force.classList.add('lit'), 300);
