@@ -191,80 +191,38 @@
     100% { opacity: 0; transform: translate(var(--dx, 100vw), var(--dy, 40vh)) rotate(var(--angle, 25deg)) scale(1); }
   }
 
-  /* Lilies */
-  .lily-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  /* Lilies: Redouté's Madonna lily, growing up from the bottom corners */
   .hero-lily {
     position: absolute;
     z-index: 1;
-    pointer-events: none;
+    bottom: -2.5rem;
     height: auto;
-    max-width: none;
-    filter: drop-shadow(0 18px 28px rgba(29,43,71,0.10)) drop-shadow(0 0 40px rgba(212,169,107,0.18));
+    pointer-events: none;
+    user-select: none;
+    transform-origin: 50% 100%;
   }
   .hero-lily.tl {
-    top: 4.5rem;
-    left: clamp(1.5rem, 3vw, 3.5rem);
-    width: clamp(170px, 23vw, 340px);
-    animation: lilyInL 2s var(--ease) 0.6s both;
+    left: clamp(0.5rem, 3vw, 4rem);
+    width: clamp(170px, 19vw, 290px);
+    animation: lilyIn 2s var(--ease) 0.5s both, lilySway 11s ease-in-out 2.5s infinite;
   }
   .hero-lily.br {
-    bottom: -2rem;
-    right: clamp(1.5rem, 3vw, 3.5rem);
-    width: clamp(180px, 25vw, 370px);
-    animation: lilyInR 2s var(--ease) 0.9s both;
+    right: clamp(0.5rem, 3vw, 4rem);
+    width: clamp(160px, 17vw, 260px);
+    animation: lilyInR 2s var(--ease) 0.8s both, lilySway 13s ease-in-out 2.8s infinite reverse;
   }
-  @keyframes lilyInL {
-    from { opacity: 0; transform: rotate(-16deg) translateY(30px) scale(0.92); }
-    to { opacity: 1; transform: rotate(-12deg) translateY(0) scale(1); }
+  @keyframes lilyIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes lilyInR {
-    from { opacity: 0; transform: scaleX(-1) rotate(-16deg) translateY(30px) scale(0.92); }
-    to { opacity: 1; transform: scaleX(-1) rotate(-10deg) translateY(0) scale(1); }
+    from { opacity: 0; transform: scaleX(-1) translateY(40px); }
+    to { opacity: 1; transform: scaleX(-1); }
   }
-  .lily-sway {
-    transform-box: view-box;
-    transform-origin: 50% 100%;
-    animation: lilySway 10s ease-in-out infinite;
-  }
-  .hero-lily.br .lily-sway { animation-duration: 12s; animation-delay: -3s; }
   @keyframes lilySway {
-    0%, 100% { transform: rotate(-1.4deg); }
-    50% { transform: rotate(1.4deg); }
+    0%, 100% { rotate: -1.2deg; }
+    50% { rotate: 1.2deg; }
   }
-  .bloom-breathe {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bloomBreathe 7s ease-in-out infinite;
-  }
-  @keyframes bloomBreathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.025); }
-  }
-  .bud-nod {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: budNod 6s ease-in-out infinite;
-  }
-  @keyframes budNod {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-4deg); }
-  }
-  .leaf-drift {
-    transform-box: fill-box;
-    animation: leafDrift 8s ease-in-out infinite;
-  }
-  .leaf-drift.l { transform-origin: 100% 100%; }
-  .leaf-drift.r { transform-origin: 0% 100%; animation-delay: -2s; }
-  @keyframes leafDrift {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-2.5deg); }
-  }
-  .lily-stem-path {
-    stroke-dasharray: 420;
-    stroke-dashoffset: 420;
-    animation: stemDraw 2.6s ease-out 0.8s forwards;
-  }
-  @keyframes stemDraw { to { stroke-dashoffset: 0; } }
 
   .hero-content { position: relative; z-index: 2; max-width: 760px; }
   .overline {
@@ -538,36 +496,21 @@
     line-height: 1.1;
     margin-bottom: 1.4rem;
   }
-  .about-text h3 em { font-style: italic; font-weight: 300; color: var(--gold-deep); }
   .about-text p {
     font-size: 1.1rem;
     line-height: 1.8;
     color: var(--ink-soft);
     margin-bottom: 1.15rem;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
   }
-  .about-text p strong { color: var(--ink); font-weight: 500; }
-  .about-text p.lead::first-letter {
-    font-family: var(--display);
-    font-size: 3.8rem;
-    font-weight: 500;
-    font-style: italic;
-    color: var(--gold-deep);
-    float: left;
-    line-height: 0.85;
-    padding: 0.35rem 0.55rem 0 0;
-  }
-  .regards {
-    font-family: var(--display);
-    font-style: italic;
-    font-size: 1.15rem;
-    color: var(--ink-soft);
-    margin-top: 1.75rem;
-  }
+  .about-text .regards { margin: 1.75rem 0 0; text-align: left; }
   .signature {
-    font-family: var(--script);
-    font-size: 3rem;
-    color: var(--gold-deep);
-    line-height: 1;
+    font-family: var(--body);
+    font-size: 1.25rem;
+    color: var(--ink);
+    line-height: 1.4;
   }
 
   /* ==========================================================
@@ -974,27 +917,56 @@
   .force {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    margin-top: 1.25rem;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 0.75rem;
     font-family: var(--mono);
     font-size: 0.64rem;
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--ink-soft);
     opacity: 0.8;
+    cursor: default;
+    outline: none;
     transition: color 0.4s, opacity 0.4s;
   }
-  /* a tiny lightsaber that ignites on hover */
-  .force::before {
+  .force:hover, .force:focus-visible { color: var(--ink); opacity: 1; }
+
+  /* two pairs of crossed lightsabers; the blades ignite on hover */
+  .sabers { position: relative; width: 38px; height: 38px; flex-shrink: 0; }
+  .sabers i { position: absolute; left: 50%; top: 50%; width: 40px; height: 3px; margin: -1.5px 0 0 -20px; }
+  .sabers i:nth-child(1) { transform: rotate(-45deg); }
+  .sabers i:nth-child(2) { transform: rotate(-135deg); }
+  .sabers.jedi i:nth-child(1) { --blade: #5aa9ff; }
+  .sabers.jedi i:nth-child(2) { --blade: #63e07a; }
+  .sabers.sith i:nth-child(1) { --blade: #ff4d4d; }
+  .sabers.sith i:nth-child(2) { --blade: #b36bff; }
+  /* hilt */
+  .sabers i::before {
     content: '';
-    width: 6px; height: 2px;
-    border-radius: 2px;
-    background: var(--ink-soft);
-    box-shadow: 0 0 0 transparent;
-    transition: width 0.5s var(--ease), background 0.4s, box-shadow 0.4s;
+    position: absolute;
+    left: 0; top: -1px;
+    width: 10px; height: 5px;
+    border-radius: 1px;
+    background: linear-gradient(to bottom, #c2c8cf, #5b636d);
+    box-shadow: inset -2px 0 0 #2c3138;
   }
-  .force:hover { color: var(--sky); opacity: 1; }
-  .force:hover::before { width: 34px; background: #cfe6ff; box-shadow: 0 0 6px 1px #6fb4ff, 0 0 14px 2px rgba(111,180,255,0.5); }
+  /* blade */
+  .sabers i::after {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0;
+    width: 30px; height: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #fff;
+    box-shadow: 0 0 3px 1px var(--blade), 0 0 9px 2px var(--blade), 0 0 16px 3px color-mix(in srgb, var(--blade) 45%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s var(--ease);
+  }
+  .sabers i:nth-child(2)::after { transition-delay: 0.08s; }
+  .force:hover .sabers i::after,
+  .force:focus-visible .sabers i::after { transform: scaleX(1); }
 
   /* ==========================================================
      RESPONSIVE
@@ -1035,13 +1007,14 @@
   @media (max-width: 720px) {
     body { font-size: 17px; }
     .hero { padding: 6.5rem var(--gutter) 6rem; }
-    /* on phones: one whole lily, centred above the name */
+    /* on phones: one lily, centred under the buttons */
+    .hero { padding-bottom: 0; }
     .hero-lily.tl {
       position: relative;
-      top: auto; left: auto;
-      width: 112px;
-      margin: -1rem auto 0.25rem;
-      animation: fadeUp 1.4s var(--ease) 0.3s both;
+      left: auto; bottom: auto;
+      order: 2;
+      width: 128px;
+      margin: 2rem auto -3rem;
     }
     .hero-lily.br { display: none; }
     .hero-actions .btn { padding: 0.75rem 1.2rem; }
@@ -1071,7 +1044,6 @@
     .hero-name { font-size: 3.1rem; }
     .overline { letter-spacing: 0.28em; }
     .overline::before, .overline::after { width: 20px; }
-    .about-text p.lead::first-letter { font-size: 3rem; }
     .lang-row { column-gap: 1.25rem; }
   }
 
@@ -1088,81 +1060,6 @@
 </style>
 </head>
 <body>
-
-<!-- Shared gradients for the lilies -->
-<svg class="lily-defs" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="lPetalInner" cx="50%" cy="100%" r="105%">
-      <stop offset="0%" stop-color="#e49aac" />
-      <stop offset="26%" stop-color="#f3c9d2" />
-      <stop offset="58%" stop-color="#fff4ef" />
-      <stop offset="100%" stop-color="#ffffff" />
-    </radialGradient>
-    <radialGradient id="lPetalOuter" cx="50%" cy="100%" r="105%">
-      <stop offset="0%" stop-color="#d898a6" />
-      <stop offset="30%" stop-color="#efcfd3" />
-      <stop offset="64%" stop-color="#fbf0e4" />
-      <stop offset="100%" stop-color="#fffaf1" />
-    </radialGradient>
-    <radialGradient id="lThroat" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e3eaa6" stop-opacity="1" />
-      <stop offset="60%" stop-color="#eef0c4" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="#f6e6c8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="lAnther" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#d0703f" />
-      <stop offset="100%" stop-color="#7a2e18" />
-    </radialGradient>
-    <linearGradient id="lStem" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#55743f" />
-      <stop offset="50%" stop-color="#86a46f" />
-      <stop offset="100%" stop-color="#55743f" />
-    </linearGradient>
-    <linearGradient id="lLeaf" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#a6c38f" />
-      <stop offset="55%" stop-color="#7c9a66" />
-      <stop offset="100%" stop-color="#4f6d41" />
-    </linearGradient>
-    <linearGradient id="lPetalLip" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f8e3e6" />
-      <stop offset="100%" stop-color="#e3aab8" />
-    </linearGradient>
-
-    <!-- One lily petal pointing up from its base at (0,0); the tip curls
-         back to the right, showing a little of the pink underside -->
-    <g id="lilyPetal">
-      <path d="M0 0 C -42 -26, -48 -84, -14 -116 C -5 -127, 22 -127, 28 -107 C 30 -98, 20 -93, 15 -99 C 40 -66, 32 -26, 0 0 Z" fill="url(#lPetalInner)" stroke="#dcbdb8" stroke-width="0.8" />
-      <g stroke="#e3a3b2" stroke-width="0.6" fill="none" opacity="0.45">
-        <path d="M-6 -12 C -20 -40, -24 -72, -13 -104" />
-        <path d="M6 -12 C 18 -40, 21 -68, 13 -96" />
-        <path d="M-12 -10 C -30 -34, -35 -60, -30 -86" />
-        <path d="M12 -10 C 28 -34, 32 -58, 28 -80" />
-      </g>
-      <path d="M0 -6 C -2 -40, 0 -78, 2 -108" stroke="#d48a9c" stroke-width="1" fill="none" opacity="0.6" />
-      <path d="M2 -116 C 13 -121, 26 -116, 28 -107 C 30 -98, 20 -93, 15 -99 C 13 -106, 9 -111, 2 -116 Z" fill="url(#lPetalLip)" stroke="#d9b0b3" stroke-width="0.7" />
-      <g fill="#b05a6e" opacity="0.75"><circle cx="-6" cy="-22" r="1.5" /><circle cx="6" cy="-28" r="1.3" /><circle cx="-3" cy="-38" r="1.2" /><circle cx="8" cy="-17" r="1.1" /><circle cx="-10" cy="-31" r="1" /><circle cx="2" cy="-46" r="1" /></g>
-    </g>
-    <g id="lilyPetalBack">
-      <path d="M0 0 C -42 -26, -48 -84, -14 -116 C -5 -127, 22 -127, 28 -107 C 30 -98, 20 -93, 15 -99 C 40 -66, 32 -26, 0 0 Z" fill="url(#lPetalOuter)" stroke="#dcbdb8" stroke-width="0.8" />
-      <g stroke="#e3a3b2" stroke-width="0.6" fill="none" opacity="0.35">
-        <path d="M-5 -12 C -15 -40, -19 -72, -11 -102" />
-        <path d="M5 -12 C 13 -40, 16 -68, 11 -94" />
-      </g>
-      <path d="M0 -6 C -2 -40, 0 -78, 2 -108" stroke="#d59aa8" stroke-width="0.9" fill="none" opacity="0.5" />
-      <path d="M2 -116 C 13 -121, 26 -116, 28 -107 C 30 -98, 20 -93, 15 -99 C 13 -106, 9 -111, 2 -116 Z" fill="url(#lPetalLip)" stroke="#d9b0b3" stroke-width="0.7" />
-    </g>
-    <g id="lilyStamen">
-      <path d="M0 -4 C 3 -30, -3 -58, 0 -84" stroke="#d6cc98" stroke-width="1.5" fill="none" stroke-linecap="round" />
-      <ellipse cx="0" cy="-87" rx="3.2" ry="7.5" transform="rotate(84 0 -87)" fill="url(#lAnther)" stroke="#5a1a08" stroke-width="0.5" />
-    </g>
-
-    <linearGradient id="lBud" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#8eaa73" />
-      <stop offset="45%" stop-color="#dcd0b6" />
-      <stop offset="100%" stop-color="#efc3cd" />
-    </linearGradient>
-  </defs>
-</svg>
 
 <!-- ================================================================
      TOP BAR
@@ -1187,65 +1084,11 @@
 <section class="hero" id="top">
   <div class="stars" id="starfield"></div>
 
-  <!-- Lily (the bottom-right one is cloned from this by script) -->
-  <svg class="hero-lily tl" id="lily-source" viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <g class="lily-sway">
-      <!-- stem -->
-      <path class="lily-stem-path" d="M180 205 C 185 280, 171 360, 177 440 C 180 482, 178 512, 176 538" stroke="url(#lStem)" stroke-width="4" fill="none" stroke-linecap="round" />
-      <!-- bud stem -->
-      <path d="M178 404 C 204 386, 238 362, 268 338" stroke="url(#lStem)" stroke-width="3" fill="none" stroke-linecap="round" />
-
-      <!-- leaves -->
-      <g class="leaf-drift l">
-        <path d="M177 432 C 148 424, 112 396, 90 352 C 128 362, 160 394, 177 430 Z" fill="url(#lLeaf)" stroke="#3f5a32" stroke-width="0.7" />
-        <path d="M95 357 C 128 376, 156 402, 175 428" stroke="#3b542d" stroke-width="0.7" fill="none" opacity="0.5" />
-      </g>
-      <g class="leaf-drift r">
-        <path d="M178 474 C 208 462, 238 434, 252 396 C 222 410, 194 438, 178 472 Z" fill="url(#lLeaf)" stroke="#3f5a32" stroke-width="0.7" />
-        <path d="M248 401 C 222 424, 198 448, 180 470" stroke="#3b542d" stroke-width="0.7" fill="none" opacity="0.5" />
-      </g>
-
-      <!-- bud -->
-      <g transform="translate(268 340) rotate(48)">
-        <g class="bud-nod">
-          <path d="M0 0 C -11 -16, -12 -46, 0 -72 C 12 -46, 11 -16, 0 0 Z" fill="url(#lBud)" stroke="#b79a92" stroke-width="0.7" />
-          <path d="M0 -4 C -2 -26, -1 -48, 0 -66" stroke="#c98d9b" stroke-width="0.8" fill="none" opacity="0.6" />
-          <path d="M-5 3 Q 0 -7 5 3 Z" fill="#6f8f58" />
-        </g>
-      </g>
-
-      <!-- bloom: open, facing the viewer, six petals with recurved tips -->
-      <g transform="translate(180 214) rotate(-6) scale(1.2 1.05)">
-        <g class="bloom-breathe">
-          <!-- back petals -->
-          <use href="#lilyPetalBack" transform="rotate(6)" />
-          <use href="#lilyPetalBack" transform="rotate(62) scale(0.97)" />
-          <use href="#lilyPetalBack" transform="rotate(-56) scale(-0.97 0.97)" />
-          <!-- throat -->
-          <circle r="24" fill="url(#lThroat)" />
-          <!-- stamens and pistil reach up out of the throat -->
-          <use href="#lilyStamen" transform="rotate(-40)" />
-          <use href="#lilyStamen" transform="rotate(-22) scale(1.06)" />
-          <use href="#lilyStamen" transform="rotate(20) scale(1.04)" />
-          <use href="#lilyStamen" transform="rotate(38) scale(0.96)" />
-          <use href="#lilyStamen" transform="rotate(-6) scale(1.1)" />
-          <g transform="rotate(8)">
-            <path d="M0 -4 C -2 -36, 2 -70, 0 -100" stroke="#b5bf78" stroke-width="2.4" fill="none" stroke-linecap="round" />
-            <circle cx="0" cy="-102" r="4.4" fill="#98a55a" stroke="#66733a" stroke-width="0.6" />
-            <circle cx="-1.4" cy="-103.4" r="1.3" fill="#d4dc98" />
-          </g>
-          <!-- front petals -->
-          <use href="#lilyPetal" transform="rotate(120) scale(0.9)" />
-          <use href="#lilyPetal" transform="rotate(-114) scale(-0.9 0.9)" />
-          <use href="#lilyPetal" transform="rotate(186) scale(0.98 0.8)" />
-        </g>
-      </g>
-    </g>
-  </svg>
-  <svg class="hero-lily br" id="lily-clone" viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <!-- Lilium candidum, Pierre-Joseph Redouté, "Les Liliacées" (public domain) -->
+  <img class="hero-lily tl" src="lily.webp" alt="" aria-hidden="true" width="560" height="1168" />
+  <img class="hero-lily br" src="lily.webp" alt="" aria-hidden="true" width="560" height="1168" />
 
   <div class="hero-content">
-    <p class="overline">Saarbrücken &nbsp;·&nbsp; from Baku</p>
     <h1 class="hero-name">
       <span class="first">Aytaj</span>
       <span class="last">Abdullayeva</span>
@@ -1276,7 +1119,7 @@
     <div class="marquee-group">
       <span>From Baku to Saarbrücken</span>
       <span class="sep g">✦</span>
-      <span>DAAD Scholar</span>
+      <span>DAAD Alumna</span>
       <span class="sep r">✦</span>
       <span>First Place — ABB Innovation</span>
       <span class="sep s">✦</span>
@@ -1305,8 +1148,8 @@
       </div>
 
       <div class="about-text reveal">
-        <h3>Hi, I'm <em>Aytaj</em>.</h3>
-        <p class="lead">
+        <h3>Hi, I'm Aytaj.</h3>
+        <p>
           I work as a Digitalization Professional at the August-Wilhelm Scheer Institute in Saarbrücken. I joined the institute in April 2025 as a Junior Researcher and moved into my full-time role in October 2026. I came to Germany in 2024 from Baku, Azerbaijan, on a DAAD scholarship for my master's at Saarland University.
         </p>
         <p>
@@ -1436,7 +1279,7 @@
         <h3 class="edu-degree">M.Sc. <em>Data Science &amp; AI</em></h3>
         <p class="edu-uni">Saarland University</p>
         <p class="edu-detail">Master's student at the <strong>German Research Center for Artificial Intelligence (DFKI)</strong>.</p>
-        <p class="edu-detail"><em>Currently writing my thesis.</em> &nbsp;·&nbsp; DAAD Scholar.</p>
+        <p class="edu-detail"><em>Currently writing my thesis.</em> &nbsp;·&nbsp; DAAD Alumna.</p>
       </div>
 
       <div class="edu-card reveal">
@@ -1815,15 +1658,16 @@
     <div class="footer-bottom">
       <span>Aytaj Abdullayeva</span><span class="dot">✦</span><span>made with care</span>
     </div>
-    <p class="force">May the Force be with you.</p>
+    <p class="force" tabindex="0">
+      <span class="sabers jedi" aria-hidden="true"><i></i><i></i></span>
+      <span>May the Force be with you.</span>
+      <span class="sabers sith" aria-hidden="true"><i></i><i></i></span>
+    </p>
   </div>
 </section>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Second lily is a copy of the first */
-  document.getElementById('lily-clone').innerHTML = document.getElementById('lily-source').innerHTML;
 
   /* Top bar: background on scroll, mobile menu */
   const topbar = document.getElementById('topbar');
