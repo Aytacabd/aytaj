@@ -203,13 +203,13 @@
   }
   .hero-lily.tl {
     top: 4.5rem;
-    left: clamp(-4rem, -3vw, -1rem);
+    left: clamp(1.5rem, 3vw, 3.5rem);
     width: clamp(170px, 23vw, 340px);
     animation: lilyInL 2s var(--ease) 0.6s both;
   }
   .hero-lily.br {
     bottom: -2rem;
-    right: clamp(-4rem, -3vw, -1rem);
+    right: clamp(1.5rem, 3vw, 3.5rem);
     width: clamp(180px, 25vw, 370px);
     animation: lilyInR 2s var(--ease) 0.9s both;
   }
@@ -1035,8 +1035,15 @@
   @media (max-width: 720px) {
     body { font-size: 17px; }
     .hero { padding: 6.5rem var(--gutter) 6rem; }
-    .hero-lily.tl { top: 4.25rem; left: -3.25rem; width: 150px; opacity: 0.9; }
-    .hero-lily.br { bottom: -1.5rem; right: -3.25rem; width: 160px; }
+    /* on phones: one whole lily, centred above the name */
+    .hero-lily.tl {
+      position: relative;
+      top: auto; left: auto;
+      width: 112px;
+      margin: -1rem auto 0.25rem;
+      animation: fadeUp 1.4s var(--ease) 0.3s both;
+    }
+    .hero-lily.br { display: none; }
     .hero-actions .btn { padding: 0.75rem 1.2rem; }
     .hero-foot { display: none; }
 
@@ -1116,6 +1123,39 @@
       <stop offset="55%" stop-color="#7c9a66" />
       <stop offset="100%" stop-color="#4f6d41" />
     </linearGradient>
+    <linearGradient id="lPetalLip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e3e6" />
+      <stop offset="100%" stop-color="#e3aab8" />
+    </linearGradient>
+
+    <!-- One lily petal pointing up from its base at (0,0); the tip curls
+         back to the right, showing a little of the pink underside -->
+    <g id="lilyPetal">
+      <path d="M0 0 C -42 -26, -48 -84, -14 -116 C -5 -127, 22 -127, 28 -107 C 30 -98, 20 -93, 15 -99 C 40 -66, 32 -26, 0 0 Z" fill="url(#lPetalInner)" stroke="#dcbdb8" stroke-width="0.8" />
+      <g stroke="#e3a3b2" stroke-width="0.6" fill="none" opacity="0.45">
+        <path d="M-6 -12 C -20 -40, -24 -72, -13 -104" />
+        <path d="M6 -12 C 18 -40, 21 -68, 13 -96" />
+        <path d="M-12 -10 C -30 -34, -35 -60, -30 -86" />
+        <path d="M12 -10 C 28 -34, 32 -58, 28 -80" />
+      </g>
+      <path d="M0 -6 C -2 -40, 0 -78, 2 -108" stroke="#d48a9c" stroke-width="1" fill="none" opacity="0.6" />
+      <path d="M2 -116 C 13 -121, 26 -116, 28 -107 C 30 -98, 20 -93, 15 -99 C 13 -106, 9 -111, 2 -116 Z" fill="url(#lPetalLip)" stroke="#d9b0b3" stroke-width="0.7" />
+      <g fill="#b05a6e" opacity="0.75"><circle cx="-6" cy="-22" r="1.5" /><circle cx="6" cy="-28" r="1.3" /><circle cx="-3" cy="-38" r="1.2" /><circle cx="8" cy="-17" r="1.1" /><circle cx="-10" cy="-31" r="1" /><circle cx="2" cy="-46" r="1" /></g>
+    </g>
+    <g id="lilyPetalBack">
+      <path d="M0 0 C -42 -26, -48 -84, -14 -116 C -5 -127, 22 -127, 28 -107 C 30 -98, 20 -93, 15 -99 C 40 -66, 32 -26, 0 0 Z" fill="url(#lPetalOuter)" stroke="#dcbdb8" stroke-width="0.8" />
+      <g stroke="#e3a3b2" stroke-width="0.6" fill="none" opacity="0.35">
+        <path d="M-5 -12 C -15 -40, -19 -72, -11 -102" />
+        <path d="M5 -12 C 13 -40, 16 -68, 11 -94" />
+      </g>
+      <path d="M0 -6 C -2 -40, 0 -78, 2 -108" stroke="#d59aa8" stroke-width="0.9" fill="none" opacity="0.5" />
+      <path d="M2 -116 C 13 -121, 26 -116, 28 -107 C 30 -98, 20 -93, 15 -99 C 13 -106, 9 -111, 2 -116 Z" fill="url(#lPetalLip)" stroke="#d9b0b3" stroke-width="0.7" />
+    </g>
+    <g id="lilyStamen">
+      <path d="M0 -4 C 3 -30, -3 -58, 0 -84" stroke="#d6cc98" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      <ellipse cx="0" cy="-87" rx="3.2" ry="7.5" transform="rotate(84 0 -87)" fill="url(#lAnther)" stroke="#5a1a08" stroke-width="0.5" />
+    </g>
+
     <linearGradient id="lBud" x1="0" y1="1" x2="0" y2="0">
       <stop offset="0%" stop-color="#8eaa73" />
       <stop offset="45%" stop-color="#dcd0b6" />
@@ -1153,7 +1193,7 @@
       <!-- stem -->
       <path class="lily-stem-path" d="M180 205 C 185 280, 171 360, 177 440 C 180 482, 178 512, 176 538" stroke="url(#lStem)" stroke-width="4" fill="none" stroke-linecap="round" />
       <!-- bud stem -->
-      <path d="M177 372 C 196 344, 226 312, 252 276" stroke="url(#lStem)" stroke-width="3" fill="none" stroke-linecap="round" />
+      <path d="M178 404 C 204 386, 238 362, 268 338" stroke="url(#lStem)" stroke-width="3" fill="none" stroke-linecap="round" />
 
       <!-- leaves -->
       <g class="leaf-drift l">
@@ -1164,13 +1204,9 @@
         <path d="M178 474 C 208 462, 238 434, 252 396 C 222 410, 194 438, 178 472 Z" fill="url(#lLeaf)" stroke="#3f5a32" stroke-width="0.7" />
         <path d="M248 401 C 222 424, 198 448, 180 470" stroke="#3b542d" stroke-width="0.7" fill="none" opacity="0.5" />
       </g>
-      <g class="leaf-drift l">
-        <path d="M176 318 C 150 304, 124 274, 114 236 C 146 252, 168 282, 176 316 Z" fill="url(#lLeaf)" stroke="#3f5a32" stroke-width="0.7" />
-        <path d="M118 241 C 142 262, 162 288, 174 314" stroke="#3b542d" stroke-width="0.7" fill="none" opacity="0.5" />
-      </g>
 
       <!-- bud -->
-      <g transform="translate(252 278) rotate(34)">
+      <g transform="translate(268 340) rotate(48)">
         <g class="bud-nod">
           <path d="M0 0 C -11 -16, -12 -46, 0 -72 C 12 -46, 11 -16, 0 0 Z" fill="url(#lBud)" stroke="#b79a92" stroke-width="0.7" />
           <path d="M0 -4 C -2 -26, -1 -48, 0 -66" stroke="#c98d9b" stroke-width="0.8" fill="none" opacity="0.6" />
@@ -1178,45 +1214,30 @@
         </g>
       </g>
 
-      <!-- bloom: side view, trumpet-shaped, petal tips curling back -->
-      <g transform="translate(180 206) rotate(-4) scale(1.18)">
+      <!-- bloom: open, facing the viewer, six petals with recurved tips -->
+      <g transform="translate(180 214) rotate(-6) scale(1.2 1.05)">
         <g class="bloom-breathe">
           <!-- back petals -->
-          <g transform="rotate(-50) scale(-1 1)"><path d="M0 0 C -18 -24, -24 -74, -6 -112 C -1 -122, 10 -124, 15 -117 C 9 -116, 5 -111, 5 -106 C 22 -72, 18 -24, 0 0 Z" fill="url(#lPetalOuter)" stroke="#e2c6c0" stroke-width="0.8" /><path d="M0 -8 C -2 -48, 0 -80, 1 -104" stroke="#d59aa8" stroke-width="0.9" fill="none" opacity="0.5" /></g>
-          <g transform="rotate(50)"><path d="M0 0 C -18 -24, -24 -74, -6 -112 C -1 -122, 10 -124, 15 -117 C 9 -116, 5 -111, 5 -106 C 22 -72, 18 -24, 0 0 Z" fill="url(#lPetalOuter)" stroke="#e2c6c0" stroke-width="0.8" /><path d="M0 -8 C -2 -48, 0 -80, 1 -104" stroke="#d59aa8" stroke-width="0.9" fill="none" opacity="0.5" /></g>
-          <g transform="rotate(-6)"><path d="M0 0 C -16 -28, -20 -88, -4 -134 C 0 -142, 10 -143, 14 -136 C 8 -135, 4 -130, 4 -126 C 18 -86, 16 -28, 0 0 Z" fill="url(#lPetalOuter)" stroke="#e2c6c0" stroke-width="0.8" /><path d="M0 -8 C -2 -56, 0 -96, 1 -126" stroke="#d59aa8" stroke-width="0.9" fill="none" opacity="0.5" /></g>
+          <use href="#lilyPetalBack" transform="rotate(6)" />
+          <use href="#lilyPetalBack" transform="rotate(62) scale(0.97)" />
+          <use href="#lilyPetalBack" transform="rotate(-56) scale(-0.97 0.97)" />
           <!-- throat -->
-          <path d="M-15 -2 C -18 -26, -10 -44, 0 -48 C 10 -44, 18 -26, 15 -2 Z" fill="url(#lThroat)" />
+          <circle r="24" fill="url(#lThroat)" />
+          <!-- stamens and pistil reach up out of the throat -->
+          <use href="#lilyStamen" transform="rotate(-40)" />
+          <use href="#lilyStamen" transform="rotate(-22) scale(1.06)" />
+          <use href="#lilyStamen" transform="rotate(20) scale(1.04)" />
+          <use href="#lilyStamen" transform="rotate(38) scale(0.96)" />
+          <use href="#lilyStamen" transform="rotate(-6) scale(1.1)" />
+          <g transform="rotate(8)">
+            <path d="M0 -4 C -2 -36, 2 -70, 0 -100" stroke="#b5bf78" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <circle cx="0" cy="-102" r="4.4" fill="#98a55a" stroke="#66733a" stroke-width="0.6" />
+            <circle cx="-1.4" cy="-103.4" r="1.3" fill="#d4dc98" />
+          </g>
           <!-- front petals -->
-          <g transform="rotate(-27) scale(-1 1)">
-            <path d="M0 0 C -26 -26, -34 -82, -8 -122 C -2 -132, 11 -134, 17 -126 C 10 -125, 6 -120, 6 -114 C 30 -78, 24 -26, 0 0 Z" fill="url(#lPetalInner)" stroke="#e0c2bd" stroke-width="0.8" />
-            <path d="M0 -8 C -3 -50, 0 -86, 2 -112" stroke="#d48a9c" stroke-width="1" fill="none" opacity="0.55" />
-            <g fill="#b05a6e" opacity="0.75"><circle cx="-6" cy="-24" r="1.5" /><circle cx="6" cy="-30" r="1.3" /><circle cx="-3" cy="-40" r="1.2" /><circle cx="8" cy="-19" r="1.1" /><circle cx="-9" cy="-33" r="1" /></g>
-          </g>
-          <g transform="rotate(27)">
-            <path d="M0 0 C -26 -26, -34 -82, -8 -122 C -2 -132, 11 -134, 17 -126 C 10 -125, 6 -120, 6 -114 C 30 -78, 24 -26, 0 0 Z" fill="url(#lPetalInner)" stroke="#e0c2bd" stroke-width="0.8" />
-            <path d="M0 -8 C -3 -50, 0 -86, 2 -112" stroke="#d48a9c" stroke-width="1" fill="none" opacity="0.55" />
-            <g fill="#b05a6e" opacity="0.75"><circle cx="-6" cy="-24" r="1.5" /><circle cx="6" cy="-30" r="1.3" /><circle cx="-3" cy="-40" r="1.2" /><circle cx="8" cy="-19" r="1.1" /><circle cx="-9" cy="-33" r="1" /></g>
-          </g>
-          <!-- stamens -->
-          <g stroke="#d6cc98" stroke-width="1.5" fill="none" stroke-linecap="round">
-            <path d="M0 -6 C -6 -40, -18 -70, -30 -96" />
-            <path d="M0 -6 C -3 -44, -8 -80, -12 -108" />
-            <path d="M0 -6 C 3 -44, 8 -80, 12 -108" />
-            <path d="M0 -6 C 6 -40, 18 -70, 30 -96" />
-          </g>
-          <g fill="url(#lAnther)" stroke="#5a1a08" stroke-width="0.5">
-            <ellipse cx="-30" cy="-98" rx="3.2" ry="7" transform="rotate(62 -30 -98)" />
-            <ellipse cx="-12" cy="-110" rx="3.2" ry="7" transform="rotate(78 -12 -110)" />
-            <ellipse cx="12" cy="-110" rx="3.2" ry="7" transform="rotate(-78 12 -110)" />
-            <ellipse cx="30" cy="-98" rx="3.2" ry="7" transform="rotate(-62 30 -98)" />
-          </g>
-          <!-- pistil -->
-          <path d="M0 -4 C -2 -40, 2 -80, 0 -116" stroke="#b5bf78" stroke-width="2.4" fill="none" stroke-linecap="round" />
-          <circle cx="0" cy="-118" r="4.4" fill="#98a55a" stroke="#66733a" stroke-width="0.6" />
-          <circle cx="-1.4" cy="-119.4" r="1.3" fill="#d4dc98" />
-          <!-- calyx where the bloom meets the stem -->
-          <path d="M-7 4 C -6 -4, 6 -4, 7 4 C 4 8, -4 8, -7 4 Z" fill="#6f8f58" />
+          <use href="#lilyPetal" transform="rotate(120) scale(0.9)" />
+          <use href="#lilyPetal" transform="rotate(-114) scale(-0.9 0.9)" />
+          <use href="#lilyPetal" transform="rotate(186) scale(0.98 0.8)" />
         </g>
       </g>
     </g>
