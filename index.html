@@ -330,7 +330,7 @@
     z-index: 1;
     pointer-events: none;
     opacity: 0;
-    filter: drop-shadow(0 14px 30px rgba(21,33,58,0.12)) drop-shadow(0 3px 8px rgba(184,135,74,0.08));
+    filter: drop-shadow(0 14px 30px rgba(21,33,58,0.12)) drop-shadow(0 3px 8px rgba(184,135,74,0.08)) drop-shadow(0 0 30px rgba(184,135,74,0.18)) drop-shadow(0 0 60px rgba(184,135,74,0.1));
     width: auto;
     height: auto;
     max-width: none;
@@ -360,11 +360,11 @@
   }
   @keyframes lilyBreathe {
     0%, 100% { transform: rotate(-7deg) translateY(0); }
-    50% { transform: rotate(-5deg) translateY(-8px); }
+    50% { transform: rotate(-4deg) translateY(-12px); }
   }
   @keyframes lilyBreatheRight {
     0%, 100% { transform: rotate(7deg) scaleX(-1) translateY(0); }
-    50% { transform: rotate(5deg) scaleX(-1) translateY(-8px); }
+    50% { transform: rotate(4deg) scaleX(-1) translateY(-12px); }
   }
 
   /* Individual petal animations — gentle breathing in slightly offset rhythms */
@@ -698,6 +698,11 @@
     white-space: nowrap;
     animation: scroll-marquee 40s linear infinite;
     color: var(--gold-deep);
+    width: max-content;
+    will-change: transform;
+  }
+  .meta-strip-inner > span {
+    flex-shrink: 0;
   }
   .meta-strip .star-sep {
     color: var(--gold);
@@ -1924,9 +1929,9 @@
 
     <div class="timeline">
       <div class="exp-item reveal">
-        <div class="exp-date">Apr 2025 — Present</div>
+        <div class="exp-date">Oct 2025 — Present</div>
         <div class="exp-content">
-          <h3>Junior Researcher — Student Assistant</h3>
+          <h3>Junior Researcher</h3>
           <p class="exp-company">August-Wilhelm Scheer Institute gGmbH · Saarbrücken, Germany</p>
           <ul>
             <li>Developed machine learning models to predict product return rates for e-commerce platforms.</li>
@@ -1965,7 +1970,7 @@
 <!-- ================================================================
      EDUCATION
      ================================================================ -->
-<section class="education", id="education">
+<section class="education" id="education">
   <div class="container">
     <div class="section-header reveal">
       <p class="section-number">Chapter IV &nbsp;—&nbsp; Education</p>
@@ -2266,27 +2271,23 @@
       <div class="hobby-card cooking reveal">
         <div class="hobby-icon cooking">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="pot-body" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#d88a95" />
-                <stop offset="100%" stop-color="#a85d6d" />
-              </linearGradient>
-              <linearGradient id="pot-lid" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#c97788" />
-                <stop offset="100%" stop-color="#8a3a4a" />
-              </linearGradient>
-            </defs>
-            <path class="steam" d="M20 14 C 20 10, 24 10, 24 14 C 24 18, 20 18, 20 14" stroke="#9eb8c8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7" />
-            <path class="steam" d="M30 9 C 30 5, 34 5, 34 9 C 34 13, 30 13, 30 9" stroke="#9eb8c8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.8" />
-            <path class="steam" d="M40 14 C 40 10, 44 10, 44 14" stroke="#9eb8c8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7" />
-            <ellipse cx="32" cy="26" rx="20" ry="3.5" fill="url(#pot-lid)" />
-            <rect x="29" y="19" width="6" height="5" rx="1.5" fill="#6b2838" />
-            <circle cx="32" cy="21" r="1" fill="#8a3a4a" />
-            <path d="M12 28 L52 28 L49 52 C 48.5 53.5, 47 54.5, 45 54.5 L19 54.5 C 17 54.5, 15.5 53.5, 15 52 Z" fill="url(#pot-body)" />
-            <path d="M12 28 L15 52 C 15.5 53.5, 17 54.5, 19 54.5 L20 54.5 L20 28 Z" fill="#8a3a4a" opacity="0.35" />
-            <ellipse cx="32" cy="28" rx="20" ry="2" fill="#e0a8b2" opacity="0.5" />
-            <ellipse cx="9" cy="38" rx="2" ry="5" fill="none" stroke="#6b2838" stroke-width="1.8" />
-            <ellipse cx="55" cy="38" rx="2" ry="5" fill="none" stroke="#6b2838" stroke-width="1.8" />
+            <!-- Steam wisps -->
+            <path class="steam" d="M24 17 C24 13 27 11 27 7" stroke="#c4b498" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="steam" d="M32 15 C32 11 35 9 35 5" stroke="#c4b498" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="steam" d="M40 17 C40 13 37 11 37 7" stroke="#c4b498" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Lid knob -->
+            <rect x="29" y="19" width="6" height="4" rx="2" fill="#9a4f60"/>
+            <!-- Lid -->
+            <ellipse cx="32" cy="27" rx="18" ry="3.5" fill="#c97788"/>
+            <ellipse cx="32" cy="26" rx="14" ry="1.8" fill="#e0a8b2" opacity="0.35"/>
+            <!-- Pot body -->
+            <path d="M14 29 L50 29 L47 53 Q46 56.5 41 56.5 L23 56.5 Q18 56.5 17 53 Z" fill="#c97788"/>
+            <path d="M14 29 L19 29 L17 53 Q18 56.5 23 56.5 L14 29Z" fill="#9a4f60" opacity="0.2"/>
+            <!-- Decorative band -->
+            <line x1="19" y1="43" x2="45" y2="43" stroke="#b8566a" stroke-width="0.6" opacity="0.3"/>
+            <!-- Handles -->
+            <path d="M14 35 Q6 35 6 42 Q6 49 14 49" stroke="#9a4f60" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M50 35 Q58 35 58 42 Q58 49 50 49" stroke="#9a4f60" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </svg>
         </div>
         <h3>Cooking</h3>
@@ -2297,33 +2298,25 @@
       <div class="hobby-card gardening reveal">
         <div class="hobby-icon gardening">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="pot-terra" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#d89070" />
-                <stop offset="100%" stop-color="#a85a3a" />
-              </linearGradient>
-              <linearGradient id="tulip-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#e89aa8" />
-                <stop offset="100%" stop-color="#b8566a" />
-              </linearGradient>
-              <linearGradient id="leaf-grad-g" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#8ab07a" />
-                <stop offset="100%" stop-color="#557545" />
-              </linearGradient>
-            </defs>
-            <path class="stem" d="M32 48 L32 22" stroke="#6a8a5a" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M32 40 C 18 38, 12 30, 14 20 C 24 22, 30 28, 32 40 Z" fill="url(#leaf-grad-g)" stroke="#3a5a2a" stroke-width="0.6" />
-            <path d="M14 20 C 22 25, 28 32, 32 40" stroke="#3a5a2a" stroke-width="0.5" fill="none" opacity="0.5" />
-            <path d="M32 42 C 46 40, 52 32, 50 22 C 40 24, 34 30, 32 42 Z" fill="url(#leaf-grad-g)" stroke="#3a5a2a" stroke-width="0.6" />
-            <path d="M50 22 C 42 27, 36 34, 32 42" stroke="#3a5a2a" stroke-width="0.5" fill="none" opacity="0.5" />
-            <g class="petal-group">
-              <path class="petal petal-l" d="M32 22 C 26 22, 22 18, 22 12 C 22 8, 26 6, 30 8 C 32 12, 33 18, 32 22 Z" fill="url(#tulip-grad)" stroke="#8a3a4e" stroke-width="0.5" />
-              <path class="petal petal-r" d="M32 22 C 38 22, 42 18, 42 12 C 42 8, 38 6, 34 8 C 32 12, 31 18, 32 22 Z" fill="url(#tulip-grad)" stroke="#8a3a4e" stroke-width="0.5" />
-              <path class="petal petal-t" d="M32 22 C 30 16, 30 10, 32 4 C 34 10, 34 16, 32 22 Z" fill="#d08090" stroke="#8a3a4e" stroke-width="0.5" />
-            </g>
-            <path d="M18 48 L46 48 L43 60 L21 60 Z" fill="url(#pot-terra)" />
-            <rect x="17" y="46" width="30" height="3.5" rx="0.5" fill="#8a4a2a" />
-            <path d="M22 48 L42 48" stroke="#7a3a22" stroke-width="0.3" opacity="0.5" />
+            <!-- Pot -->
+            <path d="M20 48 L44 48 L41 60 L23 60 Z" fill="#b8874a"/>
+            <rect x="18" y="45.5" width="28" height="3.5" rx="0.5" fill="#8a6332"/>
+            <!-- Stem -->
+            <path class="stem" d="M32 46 L32 22" stroke="#82a082" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Leaves -->
+            <path d="M32 38 Q20 34 18 24 Q28 28 32 38Z" fill="#82a082" stroke="#567656" stroke-width="0.5"/>
+            <path d="M18 24 Q24 30 32 38" stroke="#567656" stroke-width="0.4" fill="none" opacity="0.4"/>
+            <path d="M32 32 Q44 28 46 18 Q36 22 32 32Z" fill="#82a082" stroke="#567656" stroke-width="0.5"/>
+            <path d="M46 18 Q40 24 32 32" stroke="#567656" stroke-width="0.4" fill="none" opacity="0.4"/>
+            <!-- Flower petals -->
+            <ellipse class="petal petal-tl" cx="22" cy="16" rx="4.5" ry="8" transform="rotate(-30 22 16)" fill="#c97788" opacity="0.9"/>
+            <ellipse class="petal petal-tr" cx="42" cy="16" rx="4.5" ry="8" transform="rotate(30 42 16)" fill="#c97788" opacity="0.9"/>
+            <ellipse class="petal petal-bl" cx="24" cy="26" rx="4.5" ry="7" transform="rotate(-60 24 26)" fill="#d08090" opacity="0.85"/>
+            <ellipse class="petal petal-br" cx="40" cy="26" rx="4.5" ry="7" transform="rotate(60 40 26)" fill="#d08090" opacity="0.85"/>
+            <ellipse class="petal petal-t" cx="32" cy="12" rx="4" ry="8" fill="#c97788" opacity="0.95"/>
+            <!-- Center -->
+            <circle class="bud" cx="32" cy="20" r="4" fill="#d4a96b" stroke="#8a6332" stroke-width="0.5"/>
+            <circle cx="31" cy="19" r="1.2" fill="#f0e2c6" opacity="0.6"/>
           </svg>
         </div>
         <h3>Gardening</h3>
@@ -2334,38 +2327,30 @@
       <div class="hobby-card reading reveal">
         <div class="hobby-icon reading">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="book-cover" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#a8644e" />
-                <stop offset="50%" stop-color="#8a4a34" />
-                <stop offset="100%" stop-color="#a8644e" />
-              </linearGradient>
-              <linearGradient id="page-left" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fdf8ea" />
-                <stop offset="100%" stop-color="#f0e4c8" />
-              </linearGradient>
-              <linearGradient id="page-right" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fefcf5" />
-                <stop offset="100%" stop-color="#f5ead0" />
-              </linearGradient>
-            </defs>
-            <ellipse cx="32" cy="52" rx="24" ry="2" fill="#21334a" opacity="0.1" />
-            <path d="M32 18 L8 22 L8 50 L32 52 Z" fill="url(#page-left)" stroke="#8a7a5a" stroke-width="0.5" />
-            <path d="M32 18 L56 22 L56 50 L32 52 Z" fill="url(#page-right)" stroke="#8a7a5a" stroke-width="0.5" />
-            <path d="M6 20 C 6 19, 7 18, 8 18 L16 18 C 17 18, 18 19, 18 20 L18 48 C 18 49, 17 50, 16 50 L8 50 C 7 50, 6 49, 6 48 Z" fill="url(#book-cover)" />
-            <path d="M58 20 C 58 19, 57 18, 56 18 L48 18 C 47 18, 46 19, 46 20 L46 48 C 46 49, 47 50, 48 50 L56 50 C 57 50, 58 49, 58 48 Z" fill="url(#book-cover)" />
-            <g class="page-lines" stroke="#8a7a5a" stroke-width="0.9" stroke-linecap="round">
-              <line x1="13" y1="28" x2="28" y2="29" />
-              <line x1="13" y1="32" x2="28" y2="33" />
-              <line x1="13" y1="36" x2="26" y2="37" />
-              <line x1="13" y1="40" x2="28" y2="41" />
-              <line x1="36" y1="29" x2="51" y2="28" />
-              <line x1="36" y1="33" x2="51" y2="32" />
-              <line x1="36" y1="37" x2="49" y2="36" />
-              <line x1="36" y1="41" x2="51" y2="40" />
+            <!-- Shadow -->
+            <ellipse cx="32" cy="54" rx="22" ry="1.5" fill="#1d2b47" opacity="0.07"/>
+            <!-- Left page -->
+            <path d="M32 14 Q18 16 8 20 L8 50 Q18 48 32 48 Z" fill="#fdf8ea" stroke="#c4b498" stroke-width="0.7"/>
+            <!-- Right page -->
+            <path d="M32 14 Q46 16 56 20 L56 50 Q46 48 32 48 Z" fill="#fefcf5" stroke="#c4b498" stroke-width="0.7"/>
+            <!-- Spine -->
+            <line x1="32" y1="14" x2="32" y2="48" stroke="#c4b498" stroke-width="1"/>
+            <!-- Left cover -->
+            <path d="M6 18 Q6 16 8 16 L14 14 Q16 14 16 16 L16 48 Q16 50 14 50 L8 50 Q6 50 6 48 Z" fill="#8a6332"/>
+            <!-- Right cover -->
+            <path d="M58 18 Q58 16 56 16 L50 14 Q48 14 48 16 L48 48 Q48 50 50 50 L56 50 Q58 50 58 48 Z" fill="#8a6332"/>
+            <!-- Page lines -->
+            <g class="page-lines" stroke="#c4b498" stroke-width="0.8" stroke-linecap="round" opacity="0.45">
+              <line x1="13" y1="27" x2="28" y2="26"/><line x1="13" y1="31" x2="28" y2="30"/>
+              <line x1="13" y1="35" x2="26" y2="34"/><line x1="13" y1="39" x2="28" y2="38"/>
+              <line x1="36" y1="26" x2="51" y2="27"/><line x1="36" y1="30" x2="51" y2="31"/>
+              <line x1="36" y1="34" x2="49" y2="35"/><line x1="36" y1="38" x2="51" y2="39"/>
             </g>
-            <rect class="bookmark" x="33" y="15" width="3" height="14" fill="#c97788" />
-            <path d="M33 29 L34.5 31 L36 29 Z" fill="#c97788" />
+            <!-- Bookmark -->
+            <g class="bookmark">
+              <rect x="34" y="10" width="3" height="16" fill="#c97788"/>
+              <path d="M34 26 L35.5 28.5 L37 26Z" fill="#c97788"/>
+            </g>
           </svg>
         </div>
         <h3>Reading</h3>
@@ -2376,53 +2361,29 @@
       <div class="hobby-card legos reveal">
         <div class="hobby-icon legos">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="brick-blue" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#7ba4c8" />
-                <stop offset="100%" stop-color="#3f6084" />
-              </linearGradient>
-              <linearGradient id="brick-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#f0cd78" />
-                <stop offset="100%" stop-color="#b88e3a" />
-              </linearGradient>
-              <linearGradient id="brick-red" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#d88896" />
-                <stop offset="100%" stop-color="#9a4f60" />
-              </linearGradient>
-            </defs>
+            <!-- Bottom brick (gold) -->
             <g class="brick brick-1">
-              <rect x="6" y="42" width="22" height="14" rx="1.5" fill="url(#brick-blue)" />
-              <rect x="6" y="42" width="22" height="3" fill="#3f6084" opacity="0.3" />
-              <circle cx="11" cy="40" r="2.8" fill="#7ba4c8" />
-              <ellipse cx="11" cy="39" rx="2.8" ry="1.2" fill="#a6c4e0" />
-              <circle cx="17" cy="40" r="2.8" fill="#7ba4c8" />
-              <ellipse cx="17" cy="39" rx="2.8" ry="1.2" fill="#a6c4e0" />
-              <circle cx="23" cy="40" r="2.8" fill="#7ba4c8" />
-              <ellipse cx="23" cy="39" rx="2.8" ry="1.2" fill="#a6c4e0" />
+              <rect x="8" y="42" width="48" height="14" rx="2" fill="#b8874a"/>
+              <rect x="8" y="42" width="48" height="3" fill="#8a6332" opacity="0.25"/>
+              <circle cx="17" cy="40" r="3.2" fill="#d4a96b"/><circle cx="17" cy="39.2" r="3.2" fill="#b8874a" opacity="0.4"/>
+              <circle cx="27" cy="40" r="3.2" fill="#d4a96b"/><circle cx="27" cy="39.2" r="3.2" fill="#b8874a" opacity="0.4"/>
+              <circle cx="37" cy="40" r="3.2" fill="#d4a96b"/><circle cx="37" cy="39.2" r="3.2" fill="#b8874a" opacity="0.4"/>
+              <circle cx="47" cy="40" r="3.2" fill="#d4a96b"/><circle cx="47" cy="39.2" r="3.2" fill="#b8874a" opacity="0.4"/>
             </g>
+            <!-- Middle brick (rose) -->
             <g class="brick brick-2">
-              <rect x="32" y="42" width="26" height="14" rx="1.5" fill="url(#brick-yellow)" />
-              <rect x="32" y="42" width="26" height="3" fill="#b88e3a" opacity="0.3" />
-              <circle cx="37" cy="40" r="2.8" fill="#f0cd78" />
-              <ellipse cx="37" cy="39" rx="2.8" ry="1.2" fill="#f8e0a8" />
-              <circle cx="43" cy="40" r="2.8" fill="#f0cd78" />
-              <ellipse cx="43" cy="39" rx="2.8" ry="1.2" fill="#f8e0a8" />
-              <circle cx="49" cy="40" r="2.8" fill="#f0cd78" />
-              <ellipse cx="49" cy="39" rx="2.8" ry="1.2" fill="#f8e0a8" />
-              <circle cx="55" cy="40" r="2.8" fill="#f0cd78" />
-              <ellipse cx="55" cy="39" rx="2.8" ry="1.2" fill="#f8e0a8" />
+              <rect x="14" y="26" width="34" height="14" rx="2" fill="#c97788"/>
+              <rect x="14" y="26" width="34" height="3" fill="#9a4f60" opacity="0.25"/>
+              <circle cx="23" cy="24" r="3.2" fill="#d08090"/><circle cx="23" cy="23.2" r="3.2" fill="#c97788" opacity="0.4"/>
+              <circle cx="33" cy="24" r="3.2" fill="#d08090"/><circle cx="33" cy="23.2" r="3.2" fill="#c97788" opacity="0.4"/>
+              <circle cx="43" cy="24" r="3.2" fill="#d08090"/><circle cx="43" cy="23.2" r="3.2" fill="#c97788" opacity="0.4"/>
             </g>
+            <!-- Top brick (sky) -->
             <g class="brick brick-3">
-              <rect x="16" y="24" width="30" height="14" rx="1.5" fill="url(#brick-red)" />
-              <rect x="16" y="24" width="30" height="3" fill="#9a4f60" opacity="0.3" />
-              <circle cx="21" cy="22" r="2.8" fill="#d88896" />
-              <ellipse cx="21" cy="21" rx="2.8" ry="1.2" fill="#e8aab6" />
-              <circle cx="27" cy="22" r="2.8" fill="#d88896" />
-              <ellipse cx="27" cy="21" rx="2.8" ry="1.2" fill="#e8aab6" />
-              <circle cx="33" cy="22" r="2.8" fill="#d88896" />
-              <ellipse cx="33" cy="21" rx="2.8" ry="1.2" fill="#e8aab6" />
-              <circle cx="39" cy="22" r="2.8" fill="#d88896" />
-              <ellipse cx="39" cy="21" rx="2.8" ry="1.2" fill="#e8aab6" />
+              <rect x="20" y="10" width="22" height="14" rx="2" fill="#6f92b4"/>
+              <rect x="20" y="10" width="22" height="3" fill="#3f6084" opacity="0.25"/>
+              <circle cx="27" cy="8" r="3.2" fill="#8ab0d0"/><circle cx="27" cy="7.2" r="3.2" fill="#6f92b4" opacity="0.4"/>
+              <circle cx="37" cy="8" r="3.2" fill="#8ab0d0"/><circle cx="37" cy="7.2" r="3.2" fill="#6f92b4" opacity="0.4"/>
             </g>
           </svg>
         </div>
@@ -2434,32 +2395,27 @@
       <div class="hobby-card travelling reveal">
         <div class="hobby-icon travelling">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="suitcase-body" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#d89070" />
-                <stop offset="100%" stop-color="#a85d3f" />
-              </linearGradient>
-              <linearGradient id="suitcase-handle" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#8a5a38" />
-                <stop offset="100%" stop-color="#5a3a22" />
-              </linearGradient>
-            </defs>
-            <ellipse cx="32" cy="56" rx="22" ry="2" fill="#21334a" opacity="0.1" />
-            <path class="plane" d="M22 20 L22 14 C 22 11, 25 8, 28 8 L36 8 C 39 8, 42 11, 42 14 L42 20" stroke="url(#suitcase-handle)" stroke-width="3.5" fill="none" stroke-linecap="round" />
-            <rect x="22" y="18" width="4" height="3" rx="0.5" fill="#5a3a22" />
-            <rect x="38" y="18" width="4" height="3" rx="0.5" fill="#5a3a22" />
-            <rect x="8" y="20" width="48" height="32" rx="3" fill="url(#suitcase-body)" />
-            <rect x="8" y="20" width="48" height="5" fill="#8a4a2a" opacity="0.5" />
-            <line x1="8" y1="36" x2="56" y2="36" stroke="#7a3a22" stroke-width="1" opacity="0.5" />
-            <rect x="15" y="31" width="4" height="7" rx="0.8" fill="#f0cd78" />
-            <rect x="16" y="32" width="2" height="5" fill="#d8a858" />
-            <rect x="45" y="31" width="4" height="7" rx="0.8" fill="#f0cd78" />
-            <rect x="46" y="32" width="2" height="5" fill="#d8a858" />
-            <circle class="trail" cx="26" cy="45" r="2.5" fill="#6f92b4" stroke="#3f6084" stroke-width="0.4" />
-            <circle cx="35" cy="45" r="2" fill="#82a082" stroke="#567656" stroke-width="0.4" />
-            <circle cx="43" cy="47" r="1.6" fill="#c97788" stroke="#9a4f60" stroke-width="0.4" />
-            <rect x="12" y="52" width="5" height="4" rx="0.8" fill="#5a3a22" />
-            <rect x="47" y="52" width="5" height="4" rx="0.8" fill="#5a3a22" />
+            <!-- Shadow -->
+            <ellipse cx="32" cy="56" rx="20" ry="1.5" fill="#1d2b47" opacity="0.07"/>
+            <!-- Handle -->
+            <path class="plane" d="M24 18 L24 12 Q24 8 28 8 L36 8 Q40 8 40 12 L40 18" stroke="#8a6332" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="22" y="16" width="4" height="3" rx="1" fill="#8a6332"/>
+            <rect x="38" y="16" width="4" height="3" rx="1" fill="#8a6332"/>
+            <!-- Body -->
+            <rect x="10" y="18" width="44" height="34" rx="3" fill="#b8874a"/>
+            <rect x="10" y="18" width="44" height="4" rx="2" fill="#8a6332" opacity="0.35"/>
+            <!-- Strap -->
+            <line x1="10" y1="35" x2="54" y2="35" stroke="#8a6332" stroke-width="0.8" opacity="0.35"/>
+            <!-- Clasps -->
+            <rect x="18" y="32" width="5" height="6" rx="1" fill="#d4a96b" stroke="#8a6332" stroke-width="0.5"/>
+            <rect x="41" y="32" width="5" height="6" rx="1" fill="#d4a96b" stroke="#8a6332" stroke-width="0.5"/>
+            <!-- Travel stickers -->
+            <circle class="trail" cx="22" cy="44" r="3" fill="#c97788" opacity="0.7"/>
+            <circle cx="34" cy="45" r="2.5" fill="#6f92b4" opacity="0.7"/>
+            <circle cx="44" cy="43" r="2" fill="#82a082" opacity="0.7"/>
+            <!-- Wheels -->
+            <rect x="16" y="52" width="5" height="3" rx="1" fill="#8a6332"/>
+            <rect x="43" y="52" width="5" height="3" rx="1" fill="#8a6332"/>
           </svg>
         </div>
         <h3>Travelling</h3>
@@ -2470,37 +2426,29 @@
       <div class="hobby-card photography reveal">
         <div class="hobby-icon photography">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="cam-body" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#5a7a88" />
-                <stop offset="100%" stop-color="#2a4050" />
-              </linearGradient>
-              <radialGradient id="cam-lens" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#3a5566" />
-                <stop offset="60%" stop-color="#1a2834" />
-                <stop offset="100%" stop-color="#0a1018" />
-              </radialGradient>
-              <radialGradient id="cam-lens-inner" cx="40%" cy="40%" r="60%">
-                <stop offset="0%" stop-color="#6a8aa0" />
-                <stop offset="70%" stop-color="#2a4050" />
-                <stop offset="100%" stop-color="#0a1018" />
-              </radialGradient>
-            </defs>
-            <ellipse cx="32" cy="54" rx="24" ry="2" fill="#21334a" opacity="0.1" />
-            <path d="M22 14 L42 14 C 43 14, 44 15, 44 16 L44 22 L20 22 L20 16 C 20 15, 21 14, 22 14 Z" fill="#3a5566" />
-            <rect x="4" y="20" width="56" height="32" rx="3" fill="url(#cam-body)" />
-            <rect x="4" y="20" width="56" height="4" fill="#6a8aa0" opacity="0.4" />
-            <circle class="lens-outer" cx="32" cy="36" r="11" fill="url(#cam-lens)" />
-            <circle cx="32" cy="36" r="9" fill="none" stroke="#6a8aa0" stroke-width="0.5" opacity="0.4" />
-            <circle class="lens-inner" cx="32" cy="36" r="6.5" fill="url(#cam-lens-inner)" />
-            <circle cx="32" cy="36" r="4" fill="#0a1018" />
-            <ellipse cx="29" cy="33" rx="2" ry="1.5" fill="#a8c8e0" opacity="0.5" />
-            <circle cx="33" cy="37" r="0.7" fill="#f0d878" opacity="0.8" />
-            <rect class="flash" x="48" y="26" width="6" height="4" rx="0.8" fill="#f8dc88" />
-            <rect x="48.8" y="26.6" width="4.4" height="0.8" fill="#fef0b0" opacity="0.8" />
-            <circle cx="52" cy="17" r="2.2" fill="#c97788" />
-            <circle cx="52" cy="17" r="1.2" fill="#9a4f60" />
-            <rect x="10" y="26" width="5" height="3" rx="0.5" fill="#6a8aa0" />
+            <!-- Shadow -->
+            <ellipse cx="32" cy="54" rx="22" ry="1.5" fill="#1d2b47" opacity="0.07"/>
+            <!-- Top piece -->
+            <path d="M22 14 L42 14 Q44 14 44 16 L44 20 L20 20 L20 16 Q20 14 22 14Z" fill="#4a5876"/>
+            <!-- Body -->
+            <rect x="6" y="18" width="52" height="32" rx="3" fill="#4a5876"/>
+            <rect x="6" y="18" width="52" height="3" fill="#6f92b4" opacity="0.2"/>
+            <!-- Lens -->
+            <circle class="lens-outer" cx="32" cy="34" r="12" fill="#1d2b47" stroke="#6f92b4" stroke-width="0.6"/>
+            <circle cx="32" cy="34" r="10" fill="#2a3a50"/>
+            <circle class="lens-inner" cx="32" cy="34" r="7" fill="#1d2b47"/>
+            <circle cx="32" cy="34" r="4.5" fill="#0a1226"/>
+            <!-- Reflections -->
+            <ellipse cx="29" cy="31" rx="2.5" ry="1.5" fill="#6f92b4" opacity="0.3"/>
+            <circle cx="34" cy="36" r="0.8" fill="#d4a96b" opacity="0.5"/>
+            <!-- Flash -->
+            <rect class="flash" x="46" y="24" width="7" height="4" rx="1" fill="#d4a96b"/>
+            <rect x="47" y="25" width="5" height="0.6" fill="#f0e2c6" opacity="0.5"/>
+            <!-- Viewfinder -->
+            <circle cx="50" cy="16" r="2.5" fill="#c97788"/>
+            <circle cx="50" cy="16" r="1.2" fill="#9a4f60"/>
+            <!-- Mode dial -->
+            <rect x="10" y="24" width="6" height="3" rx="0.5" fill="#6f92b4"/>
           </svg>
         </div>
         <h3>Photography</h3>
