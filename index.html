@@ -191,6 +191,54 @@
     100% { opacity: 0; transform: translate(var(--dx, 100vw), var(--dy, 40vh)) rotate(var(--angle, 25deg)) scale(1); }
   }
 
+  /* Night sky above the name */
+  .sky {
+    position: absolute;
+    top: clamp(3.5rem, 7vh, 5.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1000px, 90vw);
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .sky .orbit {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 0.8;
+    opacity: 0.32;
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: drawLine 3.2s ease-out 0.6s forwards;
+  }
+  .sky .orbit.inner { opacity: 0.18; stroke-dasharray: 2 7; stroke-dashoffset: 0; animation: fadeIn 2s ease 1.6s both; }
+  .sky .cline {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 0.8;
+    opacity: 0.5;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: drawLine 2.6s ease-out 1.6s forwards;
+  }
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+  .sky .tw {
+    fill: var(--gold);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: skyTwinkle 4s ease-in-out var(--d, 0s) infinite;
+  }
+  .sky .tw.rose { fill: var(--rose); }
+  .sky .tw.sage { fill: var(--sage); }
+  .sky .tw.sky-blue { fill: var(--sky); }
+  @keyframes skyTwinkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+  }
+  .sky .moon path { fill: var(--gold-light); }
+  .sky .moon { animation: fadeIn 2.4s ease 0.8s both; }
+
   /* Lilies: Redouté's Madonna lily, growing up from the bottom corners */
   .hero-lily {
     position: absolute;
@@ -1007,6 +1055,9 @@
   @media (max-width: 720px) {
     body { font-size: 17px; }
     .hero { padding: 6.5rem var(--gutter) 6rem; }
+    .sky { top: 4rem; width: 96vw; }
+    .sky .orbit { display: none; }
+
     /* on phones: one lily, centred under the buttons */
     .hero { padding-bottom: 0; }
     .hero-lily.tl {
@@ -1083,6 +1134,38 @@
      ================================================================ -->
 <section class="hero" id="top">
   <div class="stars" id="starfield"></div>
+
+  <!-- A quiet night sky over the name: orbit arc, Cassiopeia, crescent moon -->
+  <svg class="sky" viewBox="0 0 1000 230" aria-hidden="true">
+    <defs>
+      <path id="spark" d="M0 -6 L1.3 -1.3 L6 0 L1.3 1.3 L0 6 L-1.3 1.3 L-6 0 L-1.3 -1.3 Z" />
+      <radialGradient id="moonGlow">
+        <stop offset="0%" stop-color="#e8c98f" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#e8c98f" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <path class="orbit" d="M30 215 Q 500 -55 970 215" />
+    <path class="orbit inner" d="M120 222 Q 500 10 880 222" />
+
+    <path class="cline" d="M150 140 L214 86 L282 126 L348 66 L416 106" />
+    <g transform="translate(150 140)"><use class="tw" href="#spark" style="--d:0s" /></g>
+    <g transform="translate(214 86) scale(1.3)"><use class="tw" href="#spark" style="--d:0.8s" /></g>
+    <g transform="translate(282 126) scale(0.9)"><use class="tw" href="#spark" style="--d:1.6s" /></g>
+    <g transform="translate(348 66) scale(1.5)"><use class="tw" href="#spark" style="--d:0.4s" /></g>
+    <g transform="translate(416 106) scale(1.1)"><use class="tw" href="#spark" style="--d:1.2s" /></g>
+
+    <g transform="translate(600 40) scale(0.7)"><use class="tw rose" href="#spark" style="--d:2s" /></g>
+    <g transform="translate(690 118) scale(0.6)"><use class="tw sky-blue" href="#spark" style="--d:2.6s" /></g>
+    <g transform="translate(560 150) scale(0.5)"><use class="tw sage" href="#spark" style="--d:1s" /></g>
+    <g transform="translate(70 70) scale(0.6)"><use class="tw rose" href="#spark" style="--d:3s" /></g>
+    <g transform="translate(930 150) scale(0.65)"><use class="tw" href="#spark" style="--d:1.8s" /></g>
+
+    <g class="moon" transform="translate(830 78)">
+      <circle cx="-10" r="58" fill="url(#moonGlow)" />
+      <path d="M0 -26 A 26 26 0 0 0 0 26 A 15 26 0 0 1 0 -26 Z" />
+    </g>
+  </svg>
 
   <!-- Lilium candidum, Pierre-Joseph Redouté, "Les Liliacées" (public domain) -->
   <img class="hero-lily tl" src="lily.webp" alt="" aria-hidden="true" width="560" height="1168" />
