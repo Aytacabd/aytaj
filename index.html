@@ -252,7 +252,15 @@
     stroke-dashoffset: 600;
     animation: drawLine 2.8s ease-out 1.4s forwards;
   }
-  .sky-side .moon path { fill: var(--gold-light); }
+  .sky-side .moon-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: moonBreathe 6s ease-in-out infinite;
+  }
+  @keyframes moonBreathe {
+    0%, 100% { opacity: 0.75; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
   .sky .tw, .sky-side .tw {
     fill: var(--gold);
     transform-box: fill-box;
@@ -1240,9 +1248,32 @@
 
   <!-- Top-right: crescent moon above Cassiopeia -->
   <svg class="sky-side right" viewBox="0 0 300 220" aria-hidden="true">
-    <g class="moon" transform="translate(236 54)">
-      <circle cx="-10" r="58" fill="url(#moonGlow)" />
-      <path d="M0 -26 A 26 26 0 0 0 0 26 A 15 26 0 0 1 0 -26 Z" />
+    <defs>
+      <radialGradient id="moonFill" cx="25%" cy="45%" r="80%">
+        <stop offset="0%" stop-color="#fbeecb" />
+        <stop offset="45%" stop-color="#e9c98c" />
+        <stop offset="100%" stop-color="#b8874a" />
+      </radialGradient>
+      <mask id="crescentMask">
+        <circle r="27" fill="#fff" />
+        <circle cx="11" cy="-4" r="23.5" fill="#000" />
+      </mask>
+    </defs>
+    <g class="moon" transform="translate(236 56) rotate(-18)">
+      <circle class="moon-glow" cx="-8" r="62" fill="url(#moonGlow)" />
+      <!-- earthshine: the faintly lit rest of the disc -->
+      <circle r="27" fill="#efe0bd" fill-opacity="0.22" stroke="#b8874a" stroke-opacity="0.35" stroke-width="0.6" />
+      <g mask="url(#crescentMask)">
+        <circle r="27" fill="url(#moonFill)" />
+        <g fill="#b8874a" opacity="0.35">
+          <circle cx="-20" cy="-6" r="2.2" />
+          <circle cx="-17" cy="9" r="1.5" />
+          <circle cx="-23" cy="4" r="1.1" />
+          <circle cx="-12" cy="-19" r="1.3" />
+          <circle cx="-9" cy="21" r="1" />
+        </g>
+      </g>
+      <path d="M-4 -26.7 A 27 27 0 0 0 -4 26.7" fill="none" stroke="#fff6dc" stroke-width="0.8" stroke-opacity="0.7" />
     </g>
     <path class="cline" d="M24 150 L80 112 L136 146 L190 98 L246 134" />
     <g transform="translate(24 150)"><use class="tw" href="#spark" style="--d:0s" /></g>
